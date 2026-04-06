@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Canara College — Mangalore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --emerald:      #0D3D2E;
+      --emerald-mid:  #155740;
+      --emerald-lt:   #1E7A57;
+      --ivory:        #F5F0E8;
+      --ivory-dark:   #EDE6D6;
+      --gold:         #B8956A;
+      --gold-bright:  #D4A96A;
+      --gold-light:   #EDD5A3;
+      --charcoal:     #1C1C1C;
+      --text-muted:   #6B6252;
+      --border-s:     rgba(184,149,106,0.18);
+      --border-g:     rgba(184,149,106,0.45);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Outfit', sans-serif; background: var(--ivory); color: var(--charcoal); overflow-x: hidden; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 6vw; background: rgba(13,61,46,0.97); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(184,149,106,0.15); }
+    .nav-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .nav-seal { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 700; color: var(--gold); }
+    .nav-wordmark .nm { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 700; color: var(--ivory); display: block; }
+    .nav-wordmark .tg { font-size: 9px; letter-spacing: 3.5px; color: var(--gold); text-transform: uppercase; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 13px; color: rgba(245,240,232,0.6); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-portal { padding: 8px 22px !important; border: 1px solid var(--gold) !important; border-radius: 2px; color: var(--gold) !important; font-size: 11px !important; letter-spacing: 1.5px !important; text-transform: uppercase; font-weight: 600 !important; transition: background 0.25s, color 0.25s !important; }
+    .nav-portal:hover { background: var(--gold) !important; color: var(--emerald) !important; }
+
+    /* HERO */
+    .hero { min-height: 100vh; background: var(--emerald); position: relative; overflow: hidden; display: flex; align-items: center; padding: 100px 6vw 80px; }
+    .hero-watermark { position: absolute; font-family: 'Cormorant Garamond', serif; font-size: clamp(140px,20vw,280px); font-weight: 700; font-style: italic; color: rgba(184,149,106,0.04); right: -1vw; bottom: -6vw; line-height: 1; pointer-events: none; user-select: none; white-space: nowrap; }
+    .hero-geo { position: absolute; inset: 0; pointer-events: none; }
+    .hero-geo svg { width: 100%; height: 100%; }
+    .hero-inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 400px; gap: 80px; align-items: center; width: 100%; }
+    .hero-left { animation: riseUp 0.9s cubic-bezier(0.16,1,0.3,1) both; }
+    .hero-right { animation: riseUp 0.9s 0.15s cubic-bezier(0.16,1,0.3,1) both; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+    .eyebrow-line { width: 36px; height: 1px; background: var(--gold); }
+    .eyebrow span { font-size: 11px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; }
+    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(52px,6.5vw,92px); font-weight: 600; line-height: 1.0; color: var(--ivory); margin-bottom: 28px; }
+    .hero h1 em { font-style: italic; color: var(--gold-bright); display: block; }
+    .hero-desc { font-size: 15px; line-height: 1.85; font-weight: 300; color: rgba(245,240,232,0.5); max-width: 460px; margin-bottom: 48px; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* BUTTONS */
+    .btn-primary { display: inline-flex; align-items: center; gap: 10px; padding: 15px 32px; background: var(--gold); color: var(--emerald); font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; border: none; border-radius: 2px; cursor: pointer; box-shadow: 0 8px 32px rgba(184,149,106,0.22); transition: background 0.25s, transform 0.2s, box-shadow 0.25s; }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 16px 48px rgba(184,149,106,0.32); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary.loading { opacity: 0.7; pointer-events: none; }
+    .spin-ring { width: 14px; height: 14px; border: 2px solid rgba(13,61,46,0.25); border-top-color: var(--emerald); border-radius: 50%; animation: spin 0.7s linear infinite; display: none; }
+    .btn-primary.loading .spin-ring { display: block; }
+    .btn-primary.loading .btxt { display: none; }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 10px; padding: 15px 32px; background: transparent; color: rgba(245,240,232,0.6); font-size: 12px; font-weight: 500; text-decoration: none; border: 1px solid rgba(245,240,232,0.18); border-radius: 2px; transition: border-color 0.25s, color 0.25s; }
+    .btn-ghost:hover { border-color: var(--border-g); color: var(--gold-light); }
+
+    /* CREST CARD */
+    .crest-card { border: 1px solid rgba(184,149,106,0.22); border-radius: 3px; padding: 52px 36px; text-align: center; position: relative; background: rgba(21,87,64,0.3); backdrop-filter: blur(6px); }
+    .crest-card::before { content: ''; position: absolute; top: 12px; left: 12px; right: 12px; bottom: 12px; border: 1px solid rgba(184,149,106,0.07); border-radius: 1px; pointer-events: none; }
+    .cc-tl,.cc-tr,.cc-bl,.cc-br { position: absolute; width: 24px; height: 24px; }
+    .cc-tl { top:-1px; left:-1px; border-top:2px solid var(--gold); border-left:2px solid var(--gold); }
+    .cc-tr { top:-1px; right:-1px; border-top:2px solid var(--gold); border-right:2px solid var(--gold); }
+    .cc-bl { bottom:-1px; left:-1px; border-bottom:2px solid var(--gold); border-left:2px solid var(--gold); }
+    .cc-br { bottom:-1px; right:-1px; border-bottom:2px solid var(--gold); border-right:2px solid var(--gold); }
+    .crest-badge { font-size: 9px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; margin-bottom: 24px; }
+    .crest-mono { font-family: 'Cormorant Garamond', serif; font-size: 96px; font-weight: 700; font-style: italic; color: var(--gold-bright); line-height: 1; text-shadow: 0 0 60px rgba(212,169,106,0.18); margin-bottom: 20px; }
+    .crest-rule { width: 56px; height: 1px; background: linear-gradient(to right,transparent,var(--gold),transparent); margin: 0 auto 20px; }
+    .crest-name { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: var(--ivory); margin-bottom: 4px; }
+    .crest-loc { font-size: 10px; letter-spacing: 3px; color: rgba(245,240,232,0.35); text-transform: uppercase; margin-bottom: 18px; }
+    .crest-motto { font-family: 'Cormorant Garamond', serif; font-size: 14px; font-style: italic; color: var(--gold); }
+
+    /* STATS */
+    .stats-strip { background: var(--ivory-dark); border-top: 2px solid var(--gold); border-bottom: 1px solid var(--border-s); display: grid; grid-template-columns: repeat(4,1fr); }
+    .stat { padding: 40px 24px; text-align: center; border-right: 1px solid var(--border-s); transition: background 0.25s; }
+    .stat:last-child { border-right: none; }
+    .stat:hover { background: var(--ivory); }
+    .stat-n { font-family: 'Cormorant Garamond', serif; font-size: 54px; font-weight: 600; color: var(--emerald); line-height: 1; }
+    .stat-n sup { font-size: 26px; color: var(--gold); }
+    .stat-l { font-size: 10px; letter-spacing: 2.5px; color: var(--text-muted); text-transform: uppercase; margin-top: 6px; }
+
+    /* SECTIONS */
+    .section { padding: 100px 6vw; position: relative; }
+    .sec-eyebrow { font-size: 10px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; font-weight: 600; margin-bottom: 12px; }
+    .sec-eyebrow.lt { color: var(--gold-light); }
+    .sec-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(34px,4vw,54px); font-weight: 600; line-height: 1.1; color: var(--emerald); }
+    .sec-title.lt { color: var(--ivory); }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; }
+    .sec-link { font-size: 11px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; text-decoration: none; font-weight: 600; border-bottom: 1px solid transparent; padding-bottom: 2px; transition: border-color 0.2s; }
+    .sec-link:hover { border-color: var(--gold); }
+    .sec-link.lt { color: var(--gold-light); }
+    .sec-link.lt:hover { border-color: var(--gold-light); }
+
+    /* PROGRAMS */
+    .programs-grid { display: grid; grid-template-columns: repeat(3,1fr); border: 1px solid var(--border-s); }
+    .prog-card { padding: 48px 36px; background: var(--ivory); border-right: 1px solid var(--border-s); position: relative; overflow: hidden; text-decoration: none; color: inherit; display: block; transition: background 0.3s; }
+    .prog-card:last-child { border-right: none; }
+    .prog-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(to right,var(--gold),var(--gold-bright)); transform: scaleX(0); transform-origin: left; transition: transform 0.35s cubic-bezier(0.16,1,0.3,1); }
+    .prog-card:hover { background: #fff; }
+    .prog-card:hover::after { transform: scaleX(1); }
+    .prog-num { font-family: 'Cormorant Garamond', serif; font-size: 72px; font-weight: 700; font-style: italic; color: rgba(13,61,46,0.05); position: absolute; top: 12px; right: 18px; line-height: 1; }
+    .prog-icon { width: 50px; height: 50px; border: 1px solid var(--border-g); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 24px; transition: background 0.3s; }
+    .prog-card:hover .prog-icon { background: var(--emerald); }
+    .prog-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--emerald); margin-bottom: 10px; line-height: 1.2; }
+    .prog-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; font-weight: 300; }
+    .prog-count { margin-top: 22px; font-size: 10px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; font-weight: 600; }
+
+    /* NOTICES */
+    .section-dark { background: var(--emerald); }
+    .notices-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .notice { padding: 32px; border: 1px solid rgba(184,149,106,0.18); border-radius: 2px; background: rgba(245,240,232,0.03); position: relative; overflow: hidden; cursor: pointer; transition: background 0.25s, border-color 0.25s; }
+    .notice:hover { background: rgba(184,149,106,0.06); border-color: rgba(184,149,106,0.38); }
+    .notice::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom,var(--gold),var(--gold-bright)); opacity: 0; transition: opacity 0.25s; }
+    .notice:hover::before { opacity: 1; }
+    .notice-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .notice-tag { font-size: 9px; letter-spacing: 2.5px; color: var(--gold-bright); text-transform: uppercase; font-weight: 600; background: rgba(184,149,106,0.12); padding: 4px 10px; border-radius: 1px; }
+    .notice-date { font-size: 11px; color: rgba(245,240,232,0.28); }
+    .notice-title { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; color: var(--ivory); margin-bottom: 8px; line-height: 1.3; }
+    .notice-body { font-size: 13px; color: rgba(245,240,232,0.38); line-height: 1.65; font-weight: 300; }
+
+    /* PORTAL CTA */
+    .portal-section { background: var(--ivory-dark); border-top: 1px solid var(--border-s); padding: 100px 6vw; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .cta-eyebrow { font-size: 10px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; font-weight: 600; margin-bottom: 12px; }
+    .cta-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px,4vw,56px); font-weight: 600; line-height: 1.05; color: var(--emerald); }
+    .cta-title em { font-style: italic; color: var(--gold); }
+    .cta-feats { margin-top: 36px; display: flex; flex-direction: column; gap: 16px; }
+    .cta-feat { display: flex; align-items: flex-start; gap: 14px; }
+    .cta-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; margin-top: 8px; }
+    .cta-feat p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+    .cta-feat p strong { color: var(--emerald); font-weight: 600; }
+    .cta-card { background: var(--emerald); border: 1px solid rgba(184,149,106,0.2); padding: 52px 44px; text-align: center; position: relative; }
+    .cta-card::before { content: ''; position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px; border: 1px solid rgba(184,149,106,0.07); pointer-events: none; }
+    .cta-c-icon { font-size: 38px; margin-bottom: 18px; display: block; }
+    .cta-c-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: var(--ivory); margin-bottom: 10px; }
+    .cta-c-sub { font-size: 13px; color: rgba(245,240,232,0.4); margin-bottom: 32px; line-height: 1.6; }
+
+    /* FOOTER */
+    footer { background: #060e09; padding: 36px 6vw; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .foot-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--gold); }
+    .foot-mid { font-size: 12px; color: rgba(255,255,255,0.18); }
+    .foot-r { font-size: 11px; color: rgba(255,255,255,0.14); text-align: right; line-height: 1.6; }
+
+    /* TOAST */
+    #toast { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(90px); background: var(--emerald); border: 1px solid var(--gold); color: var(--ivory); font-size: 13px; padding: 13px 28px; border-radius: 2px; z-index: 999; transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1); white-space: nowrap; }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+
+    @keyframes riseUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (max-width: 960px) { .hero-inner { grid-template-columns: 1fr; } .hero-right { display: none; } .portal-section { grid-template-columns: 1fr; } .programs-grid { grid-template-columns: 1fr; border: none; gap: 12px; } .prog-card { border-right: none; border: 1px solid var(--border-s); } }
+    @media (max-width: 680px) { .stats-strip { grid-template-columns: repeat(2,1fr); } .stat:nth-child(2) { border-right: none; } .notices-grid { grid-template-columns: 1fr; } .nav-links { display: none; } .sec-head { flex-direction: column; align-items: flex-start; gap: 14px; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="./home_page.html">
+    <div class="nav-seal">CC</div>
+    <div class="nav-wordmark">
+      <span class="nm">Canara College</span>
+      <span class="tg">Mangalore · Est. 1891</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#programs">Academics</a></li>
+    <li><a href="#notices">Notices</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Contact</a></li>
+    <li><a href="#" class="nav-portal" id="nav-portal-btn">Portal</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-watermark">Canara</div>
+  <div class="hero-geo">
+    <svg viewBox="0 0 1400 900" preserveAspectRatio="none" fill="none">
+      <line x1="0" y1="750" x2="600" y2="80" stroke="rgba(184,149,106,0.055)" stroke-width="1"/>
+      <line x1="180" y1="900" x2="780" y2="0" stroke="rgba(184,149,106,0.035)" stroke-width="1"/>
+      <circle cx="1150" cy="420" r="320" stroke="rgba(184,149,106,0.04)" stroke-width="1"/>
+      <circle cx="1150" cy="420" r="200" stroke="rgba(184,149,106,0.03)" stroke-width="1"/>
+      <circle cx="1150" cy="420" r="80" stroke="rgba(184,149,106,0.035)" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="eyebrow"><div class="eyebrow-line"></div><span>Autonomous College · Mangalore University</span></div>
+      <h1>Excellence<em>Since 1891.</em></h1>
+      <p class="hero-desc">Over 130 years of shaping Karnataka's finest minds. Canara College stands as a beacon of academic rigour, cultural depth, and holistic growth in Coastal Karnataka.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" id="hero-portal-btn" onclick="handlePortalClick(this)">
+          <span class="spin-ring"></span><span class="btxt">Enter Student Portal →</span>
+        </button>
+        <a href="#programs" class="btn-ghost">Explore Academics</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="crest-card">
+        <div class="cc-tl"></div><div class="cc-tr"></div><div class="cc-bl"></div><div class="cc-br"></div>
+        <div class="crest-badge">Autonomous Institution · Est. 1891</div>
+        <div class="crest-mono">CC</div>
+        <div class="crest-rule"></div>
+        <div class="crest-name">Canara College</div>
+        <div class="crest-loc">Mangalore, Karnataka</div>
+        <div class="crest-motto">"Jnanam Pradeepah"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="stat"><div class="stat-n">130<sup>+</sup></div><div class="stat-l">Years of Excellence</div></div>
+  <div class="stat"><div class="stat-n">4<sup>K+</sup></div><div class="stat-l">Students Enrolled</div></div>
+  <div class="stat"><div class="stat-n">60<sup>+</sup></div><div class="stat-l">Expert Faculty</div></div>
+  <div class="stat"><div class="stat-n">18<sup>+</sup></div><div class="stat-l">Departments</div></div>
+</div>
+
+<section class="section" id="programs" style="background:var(--ivory);">
+  <div class="sec-head">
+    <div><div class="sec-eyebrow">Academic Programmes</div><div class="sec-title">Disciplines &amp; Courses</div></div>
+    <a href="#" class="sec-link">View all →</a>
+  </div>
+  <div class="programs-grid">
+    <a href="#" class="prog-card"><div class="prog-num">01</div><div class="prog-icon">🎓</div><div class="prog-name">Arts &amp; Humanities</div><div class="prog-desc">Language, literature, history, and philosophy fostering critical thinking and cultural understanding.</div><div class="prog-count">12 Courses Available</div></a>
+    <a href="#" class="prog-card"><div class="prog-num">02</div><div class="prog-icon">🔬</div><div class="prog-name">Science &amp; Technology</div><div class="prog-desc">Physics, Chemistry, Mathematics and Computer Science grounded in rigorous research and laboratory practice.</div><div class="prog-count">15 Courses Available</div></a>
+    <a href="#" class="prog-card"><div class="prog-num">03</div><div class="prog-icon">📊</div><div class="prog-name">Commerce &amp; Management</div><div class="prog-desc">B.Com, BBA and MBA tracks built for India's evolving global business and finance landscape.</div><div class="prog-count">8 Courses Available</div></a>
+  </div>
+</section>
+
+<section class="section section-dark" id="notices">
+  <div class="sec-head">
+    <div><div class="sec-eyebrow lt">Latest Updates</div><div class="sec-title lt">Notices &amp; Announcements</div></div>
+    <a href="#" class="sec-link lt">All notices →</a>
+  </div>
+  <div class="notices-grid">
+    <div class="notice"><div class="notice-meta"><span class="notice-tag">Examination</span><span class="notice-date">April 2026</span></div><div class="notice-title">Semester End Examination Schedule — May 2026</div><div class="notice-body">The timetable for upcoming examinations has been released. Students must verify their roll numbers on the portal before April 20.</div></div>
+    <div class="notice"><div class="notice-meta"><span class="notice-tag">Admissions</span><span class="notice-date">April 2026</span></div><div class="notice-title">Admissions Open: 2026–27 Undergraduate Programmes</div><div class="notice-body">Applications are open for B.A., B.Sc., and B.Com programmes. Apply through the student portal before April 30, 2026.</div></div>
+    <div class="notice"><div class="notice-meta"><span class="notice-tag">Events</span><span class="notice-date">March 2026</span></div><div class="notice-title">Annual Cultural Fest — Canara Utsav 2026</div><div class="notice-body">Inter-collegiate cultural competitions scheduled for April 18–20. Registrations are open for all departments.</div></div>
+    <div class="notice"><div class="notice-meta"><span class="notice-tag">Scholarship</span><span class="notice-date">March 2026</span></div><div class="notice-title">State &amp; Central Scholarship Applications Open</div><div class="notice-body">Eligible students may apply for government scholarship schemes. Submit documents to the Administrative Office by April 15.</div></div>
+  </div>
+</section>
+
+<div class="portal-section">
+  <div>
+    <div class="cta-eyebrow">Student Portal</div>
+    <div class="cta-title">Your Academic<br/><em>Life, Unified.</em></div>
+    <div class="cta-feats">
+      <div class="cta-feat"><div class="cta-dot"></div><p><strong>Results &amp; Transcripts</strong> — View semester results and download official marksheets instantly</p></div>
+      <div class="cta-feat"><div class="cta-dot"></div><p><strong>Attendance Tracker</strong> — Subject-wise attendance monitoring in real time</p></div>
+      <div class="cta-feat"><div class="cta-dot"></div><p><strong>Fee &amp; Receipts</strong> — Payment history, dues, and downloadable receipts</p></div>
+      <div class="cta-feat"><div class="cta-dot"></div><p><strong>Notices &amp; Circulars</strong> — Stay current with all college announcements</p></div>
+    </div>
+  </div>
+  <div>
+    <div class="cta-card">
+      <span class="cta-c-icon">🎓</span>
+      <div class="cta-c-title">Access Your Portal</div>
+      <div class="cta-c-sub">Sign in with your student credentials to view your complete academic profile and records.</div>
+      <button class="btn-primary" onclick="handlePortalClick(this)" style="width:100%;justify-content:center;">
+        <span class="spin-ring"></span><span class="btxt">Go to Student Portal →</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-name">Canara College</div>
+  <div class="foot-mid">Autonomous College · Affiliated to Mangalore University</div>
+  <div class="foot-r">© 2026 Canara College, Mangalore<br/>Built with Django + DRF</div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+  // ─────────────────────────────────────────────
+  // AUTH CHECK — same TokenStore as auth.html
+  // access token in sessionStorage, refresh in httpOnly cookie
+  // ─────────────────────────────────────────────
+  const TokenStore = {
+    get()   { return sessionStorage.getItem('cc_access'); },
+    clear() { sessionStorage.removeItem('cc_access'); sessionStorage.removeItem('cc_user'); }
+  };
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  // Portal button: if logged in → dashboard, else → auth
+  function handlePortalClick(btn) {
+    btn.classList.add('loading');
+    if (TokenStore.get()) {
+      showToast('Welcome back — redirecting…');
+      setTimeout(() => { window.location.href = './dashboard.html'; }, 700);
+    } else {
+      showToast('Please sign in to continue.');
+      setTimeout(() => { window.location.href = './auth.html'; }, 700);
+    }
+    // remove loading after redirect kicks off
+    setTimeout(() => btn.classList.remove('loading'), 800);
+  }
+
+  document.getElementById('nav-portal-btn').addEventListener('click', e => {
+    e.preventDefault();
+    handlePortalClick(e.currentTarget);
+  });
+</script>
+</body>
+</html>

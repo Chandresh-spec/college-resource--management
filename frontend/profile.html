@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Canara College — My Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --emerald:      #0D3D2E;
+      --emerald-mid:  #155740;
+      --emerald-lt:   #1E7A57;
+      --ivory:        #F5F0E8;
+      --ivory-dark:   #EDE6D6;
+      --gold:         #B8956A;
+      --gold-bright:  #D4A96A;
+      --gold-light:   #EDD5A3;
+      --charcoal:     #1C1C1C;
+      --text-muted:   #6B6252;
+      --border-s:     rgba(184,149,106,0.18);
+      --border-g:     rgba(184,149,106,0.45);
+      --red:          #c0392b;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Outfit', sans-serif; background: var(--ivory); color: var(--charcoal); overflow-x: hidden; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 6vw; background: rgba(13,61,46,0.97); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(184,149,106,0.15); }
+    .nav-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .nav-seal { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 700; color: var(--gold); }
+    .nav-wordmark .nm { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 700; color: var(--ivory); display: block; }
+    .nav-wordmark .tg { font-size: 9px; letter-spacing: 3.5px; color: var(--gold); text-transform: uppercase; display: block; }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .nav-username { font-size: 12px; color: rgba(245,240,232,0.5); letter-spacing: 0.5px; }
+    .nav-username span { color: var(--gold-light); font-weight: 600; }
+    .btn-logout { padding: 8px 20px; border: 1px solid rgba(184,149,106,0.4); border-radius: 2px; background: transparent; color: var(--gold); font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: background 0.25s, color 0.25s; }
+    .btn-logout:hover { background: var(--gold); color: var(--emerald); }
+
+    /* LOADING */
+    #loading-screen { position: fixed; inset: 0; background: var(--emerald); z-index: 500; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 20px; transition: opacity 0.4s; }
+    #loading-screen.hide { opacity: 0; pointer-events: none; }
+    .ls-mono { font-family: 'Cormorant Garamond', serif; font-size: 72px; font-weight: 700; font-style: italic; color: var(--gold); animation: pulse 1.5s ease-in-out infinite; }
+    .ls-text { font-size: 11px; letter-spacing: 4px; color: rgba(245,240,232,0.35); text-transform: uppercase; }
+    @keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+    /* PAGE */
+    .page { padding: 100px 6vw 80px; max-width: 1100px; margin: 0 auto; animation: riseUp 0.7s cubic-bezier(0.16,1,0.3,1) both; }
+
+    /* PROFILE HEADER */
+    .profile-header { display: grid; grid-template-columns: auto 1fr auto; gap: 32px; align-items: center; background: var(--emerald); padding: 44px 48px; border: 1px solid rgba(184,149,106,0.2); margin-bottom: 32px; position: relative; overflow: hidden; }
+    .profile-header::before { content: ''; position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px; border: 1px solid rgba(184,149,106,0.07); pointer-events: none; }
+    .ph-watermark { position: absolute; font-family: 'Cormorant Garamond', serif; font-size: 120px; font-weight: 700; font-style: italic; color: rgba(184,149,106,0.05); right: -10px; bottom: -20px; line-height: 1; pointer-events: none; }
+
+    /* AVATAR */
+    .avatar-wrap { position: relative; }
+    .avatar { width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--gold); background: var(--emerald-mid); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 600; color: var(--gold-bright); overflow: hidden; cursor: pointer; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .avatar-edit { position: absolute; bottom: 0; right: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--gold); border: 2px solid var(--emerald); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 12px; }
+    #photo-input { display: none; }
+
+    .ph-info { position: relative; z-index: 1; }
+    .ph-name { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 600; color: var(--ivory); margin-bottom: 4px; }
+    .ph-meta { font-size: 12px; color: rgba(245,240,232,0.4); letter-spacing: 1px; margin-bottom: 16px; }
+    .ph-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ph-tag { font-size: 9px; letter-spacing: 2px; color: var(--gold-bright); text-transform: uppercase; font-weight: 600; background: rgba(184,149,106,0.12); padding: 5px 12px; border-radius: 1px; border: 1px solid rgba(184,149,106,0.2); }
+
+    /* EDIT TOGGLE */
+    .ph-actions { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; }
+    .btn-edit { padding: 10px 24px; border: 1px solid var(--gold); background: transparent; color: var(--gold); font-family: 'Outfit', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; border-radius: 2px; transition: background 0.25s, color 0.25s; white-space: nowrap; }
+    .btn-edit:hover { background: var(--gold); color: var(--emerald); }
+    .btn-save { padding: 10px 24px; border: none; background: var(--gold); color: var(--emerald); font-family: 'Outfit', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; border-radius: 2px; transition: background 0.25s; white-space: nowrap; display: none; }
+    .btn-save:hover { background: var(--gold-light); }
+    .btn-cancel { padding: 8px 18px; border: 1px solid rgba(245,240,232,0.15); background: transparent; color: rgba(245,240,232,0.4); font-family: 'Outfit', sans-serif; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; border-radius: 2px; transition: border-color 0.2s, color 0.2s; white-space: nowrap; display: none; }
+    .btn-cancel:hover { border-color: rgba(245,240,232,0.3); color: rgba(245,240,232,0.6); }
+
+    /* BODY GRID */
+    .body-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    /* CARDS */
+    .card { background: #fff; border: 1px solid var(--border-s); }
+    .card-full { grid-column: 1 / -1; }
+    .card-head { padding: 22px 28px 0; display: flex; align-items: center; justify-content: space-between; }
+    .card-title { font-size: 10px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; font-weight: 600; }
+    .card-body { padding: 22px 28px 28px; }
+
+    /* INFO ROWS */
+    .info-row { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--border-s); }
+    .info-row:last-child { border-bottom: none; }
+    .info-label { font-size: 11px; letter-spacing: 1px; color: var(--text-muted); text-transform: uppercase; font-weight: 500; min-width: 110px; }
+    .info-value { font-size: 14px; color: var(--charcoal); font-weight: 400; text-align: right; }
+    .info-input { font-size: 13px; color: var(--charcoal); border: 1px solid var(--border-g); padding: 7px 12px; font-family: 'Outfit', sans-serif; border-radius: 2px; background: var(--ivory); text-align: right; width: 180px; outline: none; display: none; }
+    .info-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184,149,106,0.1); }
+    .info-select { font-size: 13px; color: var(--charcoal); border: 1px solid var(--border-g); padding: 7px 12px; font-family: 'Outfit', sans-serif; border-radius: 2px; background: var(--ivory); text-align: right; width: 180px; outline: none; display: none; appearance: none; }
+
+    /* BIO */
+    .bio-view { font-size: 13px; color: var(--text-muted); line-height: 1.75; font-weight: 300; min-height: 60px; }
+    .bio-view.empty { color: rgba(107,98,82,0.4); font-style: italic; }
+    textarea.bio-input { width: 100%; border: 1px solid var(--border-g); padding: 12px; font-family: 'Outfit', sans-serif; font-size: 13px; color: var(--charcoal); line-height: 1.7; border-radius: 2px; background: var(--ivory); resize: vertical; min-height: 80px; outline: none; display: none; }
+    textarea.bio-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184,149,106,0.1); }
+
+    /* NOTICE STRIP */
+    .notice-strip { background: var(--emerald); border: 1px solid rgba(184,149,106,0.18); padding: 20px 28px; display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+    .ns-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+    .ns-text { font-size: 12px; color: rgba(245,240,232,0.55); line-height: 1.55; }
+    .ns-text strong { color: var(--gold-light); }
+
+    /* MSG */
+    .msg-box { padding: 12px 16px; border-radius: 2px; font-size: 12px; margin-bottom: 16px; display: none; }
+    .msg-box.error { background: rgba(192,57,43,0.08); border: 1px solid rgba(192,57,43,0.25); color: var(--red); display: block; }
+    .msg-box.success { background: rgba(13,61,46,0.07); border: 1px solid rgba(13,61,46,0.2); color: var(--emerald); display: block; }
+
+    /* TOAST */
+    #toast { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(90px); background: var(--emerald); border: 1px solid var(--gold); color: var(--ivory); font-size: 13px; padding: 13px 28px; border-radius: 2px; z-index: 999; transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1); white-space: nowrap; }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* FOOTER */
+    footer { background: #060e09; padding: 36px 6vw; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 60px; }
+    .foot-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--gold); }
+    .foot-r { font-size: 11px; color: rgba(255,255,255,0.14); text-align: right; line-height: 1.6; }
+
+    @keyframes riseUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 768px) {
+      .profile-header { grid-template-columns: 1fr; text-align: center; }
+      .ph-tags { justify-content: center; }
+      .ph-actions { flex-direction: row; justify-content: center; }
+      .body-grid { grid-template-columns: 1fr; }
+      .card-full { grid-column: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loading-screen">
+  <div class="ls-mono">CC</div>
+  <div class="ls-text">Loading your profile</div>
+</div>
+
+<nav>
+  <a class="nav-brand" href="./home_page.html">
+    <div class="nav-seal">CC</div>
+    <div class="nav-wordmark">
+      <span class="nm">Canara College</span>
+      <span class="tg">Mangalore · Est. 1891</span>
+    </div>
+  </a>
+  <div class="nav-right">
+    <span class="nav-username">Signed in as <span id="nav-uname">—</span></span>
+    <button class="btn-logout" onclick="doLogout()">Sign Out</button>
+  </div>
+</nav>
+
+<div class="page" id="main-content" style="display:none;">
+
+  <!-- NOTICE STRIP -->
+  <div class="notice-strip">
+    <div class="ns-dot"></div>
+    <div class="ns-text"><strong>Semester End Examinations:</strong> Timetable released. Verify your roll number before April 20, 2026 via the Examination section.</div>
+  </div>
+
+  <!-- PROFILE HEADER -->
+  <div class="profile-header">
+    <div class="ph-watermark">CC</div>
+    <div class="avatar-wrap">
+      <div class="avatar" id="avatar-display" onclick="document.getElementById('photo-input').click()">
+        <img id="avatar-img" src="" alt=""/>
+        <span id="avatar-initials">—</span>
+      </div>
+      <div class="avatar-edit" onclick="document.getElementById('photo-input').click()" title="Change photo">✎</div>
+      <input type="file" id="photo-input" accept="image/*" onchange="handlePhotoChange(event)"/>
+    </div>
+    <div class="ph-info">
+      <div class="ph-name" id="ph-name">Loading…</div>
+      <div class="ph-meta" id="ph-meta">—</div>
+      <div class="ph-tags" id="ph-tags"></div>
+    </div>
+    <div class="ph-actions">
+      <button class="btn-edit" id="edit-btn" onclick="enterEdit()">✎ Edit Profile</button>
+      <button class="btn-save" id="save-btn" onclick="saveProfile()">✓ Save Changes</button>
+      <button class="btn-cancel" id="cancel-btn" onclick="cancelEdit()">Cancel</button>
+    </div>
+  </div>
+
+  <div class="msg-box" id="profile-msg"></div>
+
+  <!-- BODY GRID -->
+  <div class="body-grid">
+
+    <!-- ACADEMIC INFO -->
+    <div class="card">
+      <div class="card-head"><div class="card-title">Academic Details</div></div>
+      <div class="card-body">
+        <div class="info-row">
+          <span class="info-label">Reg. No.</span>
+          <span class="info-value" id="v-regno">—</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Class</span>
+          <span class="info-value" id="v-cls">—</span>
+          <select class="info-select" id="e-cls">
+            <option value="BCA">BCA</option>
+            <option value="BSC">BSC</option>
+            <option value="BCOM">BCOM</option>
+            <option value="BA">BA</option>
+            <option value="BBA">BBA</option>
+          </select>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Year</span>
+          <span class="info-value" id="v-year">—</span>
+          <select class="info-select" id="e-year">
+            <option value="F_YEAR">First Year</option>
+            <option value="S_YEAR">Second Year</option>
+            <option value="T_YEAR">Third Year</option>
+          </select>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Section</span>
+          <span class="info-value" id="v-section">—</span>
+          <select class="info-select" id="e-section">
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT INFO -->
+    <div class="card">
+      <div class="card-head"><div class="card-title">Contact Information</div></div>
+      <div class="card-body">
+        <div class="info-row">
+          <span class="info-label">Username</span>
+          <span class="info-value" id="v-username">—</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Email</span>
+          <span class="info-value" id="v-email">—</span>
+          <input class="info-input" id="e-email" type="email" placeholder="email@gmail.com"/>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Mobile</span>
+          <span class="info-value" id="v-mobile">—</span>
+          <input class="info-input" id="e-mobile" type="tel" placeholder="6363708550"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- BIO — full width -->
+    <div class="card card-full">
+      <div class="card-head"><div class="card-title">About / Bio</div></div>
+      <div class="card-body">
+        <p class="bio-view empty" id="v-bio">No bio added yet. Click Edit Profile to add one.</p>
+        <textarea class="bio-input" id="e-bio" placeholder="Write a short bio about yourself…"></textarea>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="foot-name">Canara College</div>
+  <div class="foot-r">© 2026 Canara College, Mangalore<br/>Student Portal</div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+  const API = 'http://127.0.0.1:8000/api';
+
+  // ── Token Store ──
+  const TokenStore = {
+    set(access, user) { sessionStorage.setItem('cc_access', access); sessionStorage.setItem('cc_user', JSON.stringify(user)); },
+    get()   { return sessionStorage.getItem('cc_access'); },
+    getUser(){ try { return JSON.parse(sessionStorage.getItem('cc_user')); } catch { return null; } },
+    clear() { sessionStorage.removeItem('cc_access'); sessionStorage.removeItem('cc_user'); }
+  };
+
+  // Guard — not logged in → auth
+  if (!TokenStore.get()) window.location.replace('./auth.html');
+
+  // ── Auth header helper ──
+  function authHeader() {
+    return { 'Authorization': 'Bearer ' + TokenStore.get(), 'Content-Type': 'application/json' };
+  }
+
+  // ── Refresh token helper ──
+  async function refreshAccessToken() {
+    try {
+      const res = await fetch(`${API}/accounts/token/refresh/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include'  // sends httpOnly refresh cookie
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const user = TokenStore.getUser();
+        TokenStore.set(data.access, user);
+        return data.access;
+      }
+    } catch {}
+    return null;
+  }
+
+  // ── Fetch with auto-refresh ──
+  async function apiFetch(url, options = {}) {
+    options.headers = { ...authHeader(), ...(options.headers || {}) };
+    let res = await fetch(url, options);
+    if (res.status === 401) {
+      const newToken = await refreshAccessToken();
+      if (newToken) {
+        options.headers['Authorization'] = 'Bearer ' + newToken;
+        res = await fetch(url, options);
+      } else {
+        TokenStore.clear();
+        window.location.replace('./auth.html');
+        return null;
+      }
+    }
+    return res;
+  }
+
+  let profileData = {};
+  let editMode = false;
+
+  // ── LOAD PROFILE ──
+  async function loadProfile() {
+    const res = await apiFetch(`${API}/accounts/profile/`);
+    if (!res) return;
+    const json = await res.json();
+    const d = json.data || json;
+    profileData = d;
+    renderProfile(d);
+    document.getElementById('loading-screen').classList.add('hide');
+    document.getElementById('main-content').style.display = 'block';
+  }
+
+  const YEAR_MAP = { F_YEAR: 'First Year', S_YEAR: 'Second Year', T_YEAR: 'Third Year' };
+
+  function renderProfile(d) {
+    // Nav
+    document.getElementById('nav-uname').textContent = d.username || '—';
+
+    // Header
+    const initials = (d.username || '?').slice(0, 2).toUpperCase();
+    document.getElementById('avatar-initials').textContent = initials;
+    document.getElementById('ph-name').textContent = d.username || '—';
+    document.getElementById('ph-meta').textContent = (d.email || '') + (d.mobile_number ? ' · ' + d.mobile_number : '');
+    const tagsEl = document.getElementById('ph-tags');
+    tagsEl.innerHTML = '';
+    if (d.cls) tagsEl.innerHTML += `<span class="ph-tag">${d.cls}</span>`;
+    if (d.year) tagsEl.innerHTML += `<span class="ph-tag">${YEAR_MAP[d.year] || d.year}</span>`;
+    if (d.section) tagsEl.innerHTML += `<span class="ph-tag">Section ${d.section}</span>`;
+    if (d.reg_no) tagsEl.innerHTML += `<span class="ph-tag">${d.reg_no}</span>`;
+
+    // Photo
+    if (d.photo) {
+      const img = document.getElementById('avatar-img');
+      img.src = d.photo;
+      img.style.display = 'block';
+      document.getElementById('avatar-initials').style.display = 'none';
+    }
+
+    // Fields
+    document.getElementById('v-regno').textContent   = d.reg_no || '—';
+    document.getElementById('v-cls').textContent     = d.cls || '—';
+    document.getElementById('v-year').textContent    = YEAR_MAP[d.year] || d.year || '—';
+    document.getElementById('v-section').textContent = d.section || '—';
+    document.getElementById('v-username').textContent = d.username || '—';
+    document.getElementById('v-email').textContent   = d.email || '—';
+    document.getElementById('v-mobile').textContent  = d.mobile_number || '—';
+
+    // Bio
+    const bioEl = document.getElementById('v-bio');
+    if (d.bio) { bioEl.textContent = d.bio; bioEl.classList.remove('empty'); }
+    else { bioEl.textContent = 'No bio added yet. Click Edit Profile to add one.'; bioEl.classList.add('empty'); }
+
+    // Pre-fill edit inputs
+    document.getElementById('e-email').value   = d.email || '';
+    document.getElementById('e-mobile').value  = d.mobile_number || '';
+    document.getElementById('e-bio').value     = d.bio || '';
+    setSelect('e-cls', d.cls);
+    setSelect('e-year', d.year);
+    setSelect('e-section', d.section);
+  }
+
+  function setSelect(id, val) {
+    const el = document.getElementById(id);
+    for (const opt of el.options) { if (opt.value === val) { opt.selected = true; break; } }
+  }
+
+  // ── EDIT MODE ──
+  function enterEdit() {
+    editMode = true;
+    // Show inputs, hide values
+    document.querySelectorAll('.info-value').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.info-input, .info-select').forEach(el => el.style.display = 'block');
+    document.getElementById('v-bio').style.display = 'none';
+    document.getElementById('e-bio').style.display = 'block';
+
+    // Keep reg_no and username read-only (no inputs for them)
+    document.getElementById('v-regno').style.display = 'block';
+    document.getElementById('v-username').style.display = 'block';
+
+    document.getElementById('edit-btn').style.display = 'none';
+    document.getElementById('save-btn').style.display = 'block';
+    document.getElementById('cancel-btn').style.display = 'block';
+  }
+
+  function cancelEdit() {
+    editMode = false;
+    document.querySelectorAll('.info-value').forEach(el => el.style.display = 'block');
+    document.querySelectorAll('.info-input, .info-select').forEach(el => el.style.display = 'none');
+    document.getElementById('v-bio').style.display = 'block';
+    document.getElementById('e-bio').style.display = 'none';
+    document.getElementById('edit-btn').style.display = 'block';
+    document.getElementById('save-btn').style.display = 'none';
+    document.getElementById('cancel-btn').style.display = 'none';
+    document.getElementById('profile-msg').className = 'msg-box';
+  }
+
+  // ── SAVE PROFILE (PATCH via ModelViewSet) ──
+  async function saveProfile() {
+    const payload = {
+      email:         document.getElementById('e-email').value.trim(),
+      mobile_number: document.getElementById('e-mobile').value.trim(),
+      cls:           document.getElementById('e-cls').value,
+      year:          document.getElementById('e-year').value,
+      section:       document.getElementById('e-section').value,
+      bio:           document.getElementById('e-bio').value.trim(),
+    };
+
+    document.getElementById('save-btn').textContent = 'Saving…';
+    document.getElementById('save-btn').disabled = true;
+    document.getElementById('profile-msg').className = 'msg-box';
+
+    const res = await apiFetch(`${API}/accounts/profile/`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload)
+    });
+
+    document.getElementById('save-btn').textContent = '✓ Save Changes';
+    document.getElementById('save-btn').disabled = false;
+
+    if (!res) return;
+    const json = await res.json();
+
+    if (res.ok) {
+      const updated = json.data || json;
+      profileData = { ...profileData, ...updated };
+      renderProfile(profileData);
+      cancelEdit();
+      showToast('Profile updated successfully.');
+    } else {
+      let errMsg = 'Failed to save. Please try again.';
+      if (typeof json === 'object') {
+        const msgs = [];
+        for (const [f, e] of Object.entries(json)) msgs.push(f + ': ' + (Array.isArray(e) ? e.join(', ') : e));
+        if (msgs.length) errMsg = msgs.join(' | ');
+      }
+      showMsg('profile-msg', errMsg, 'error');
+    }
+  }
+
+  // ── PHOTO UPLOAD ──
+  async function handlePhotoChange(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    // Preview immediately
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = document.getElementById('avatar-img');
+      img.src = e.target.result;
+      img.style.display = 'block';
+      document.getElementById('avatar-initials').style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+
+    // Upload via FormData
+    const fd = new FormData();
+    fd.append('photo', file);
+    const token = TokenStore.get();
+    try {
+      let res = await fetch(`${API}/accounts/profile/`, {
+        method: 'PATCH',
+        headers: { 'Authorization': 'Bearer ' + token },
+        body: fd
+      });
+      if (res.status === 401) {
+        const newToken = await refreshAccessToken();
+        if (newToken) {
+          res = await fetch(`${API}/accounts/profile/`, {
+            method: 'PATCH',
+            headers: { 'Authorization': 'Bearer ' + newToken },
+            body: fd
+          });
+        }
+      }
+      if (res.ok) showToast('Photo updated!');
+      else showToast('Photo upload failed.');
+    } catch { showToast('Upload error.'); }
+  }
+
+  // ── LOGOUT ──
+  async function doLogout() {
+    try {
+      await apiFetch(`${API}/accounts/logout/`, { method: 'POST' });
+    } catch {}
+    TokenStore.clear();
+    window.location.replace('./auth.html');
+  }
+
+  function showMsg(id, text, type) {
+    const el = document.getElementById(id);
+    el.textContent = text;
+    el.className = 'msg-box ' + type;
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  // ── INIT ──
+  loadProfile();
+</script>
+</body>
+</html>
