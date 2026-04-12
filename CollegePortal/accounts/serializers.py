@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from django.contrib.auth import get_user_model
-from .models import Profile
+from .models import StudentProfile,TeacherProfile
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 User=get_user_model()
 import re
@@ -9,7 +9,7 @@ class RegisterSerializers(serializers.ModelSerializer):
     password2=serializers.CharField()
     class Meta:
         model=User
-        fields=['username','password','password2','email','role','mobile_number','cls','year','section','reg_no']
+        fields=['username','password','password2','email','role']
         extra_kwargs={
             'password':{'write_only':True}
         }
@@ -52,22 +52,7 @@ class RegisterSerializers(serializers.ModelSerializer):
     
 
 
-    def validate_mobile_number(self,value):
-        
-        if len(value)<9:
-            raise  serializers.ValidationError("invalid mobile_number")
-        
-
-        return value
     
-
-
-    def validate_regno(self,value):
-        if not value.startswith('UUCMS'):
-            raise serializers.ValidationError("REG No must startwith uucms")
-        
-
-        return value
     
 
     def create(self, validated_data):
@@ -75,11 +60,6 @@ class RegisterSerializers(serializers.ModelSerializer):
             username=validated_data['username'],
             password=validated_data['password'],
             email=validated_data['email'],
-            mobile_number=validated_data['mobile_number'],
-            year=validated_data['year'],
-            section=validated_data['section'],
-            cls=validated_data['cls'],
-            reg_no=validated_data['reg_no']
             )
 
         user.save()
@@ -106,30 +86,50 @@ class TokenObtain_PairSerializer(TokenObtainPairSerializer):
         data['username']=self.user.username
         data['user_id']=self.user.id
 
-        print(data)
+
         return data
     
         
-        
-    
 
-
-class ProfileSerializer(serializers.ModelSerializer):
-    username=serializers.CharField(source='user.username')
-    email=serializers.CharField(source='user.email')
-    year=serializers.CharField(source='user.year')
-    section=serializers.CharField(source='user.section')
-    cls=serializers.CharField(source='user.cls')
-    reg_no=serializers.CharField(source='user.reg_no')
+class UserSerializers(serializers.ModelSerializer):
     class Meta:
-        model=Profile
-        fields=['bio','photo','username','email','year','section','cls','reg_no']
-        extra_kwargs={
-            'role':{'read_only':True}
-        }
+        model=User
+        fields=['username','email']  
+    
 
+
+class StudentProfileSerializer(serializers.ModelSerializer):
+    user=UserSerializers()
+    class Meta:
+        model=StudentProfile
+        fields=['user','mobile_number','reg_no','cls','year','section']
+    
+    def validate_mobile_number(self,value):
+        
+        if len(value)<9:
+            raise  serializers.ValidationError("invalid mobile_number")
+        
+
+        return value
+    
+
+
+    def validate_regno(self,value):
+        if not value.startswith('UUCMS'):
+            raise serializers.ValidationError("REG No must startwith uucms")
+        
+
+        return value
 
 
 
     
         
+class TeacherProfileSerializers(serializers.ModelSerializer):
+    user=UserSerializers()
+    class Meta:
+        model=TeacherProfile
+        fields=['user','employe_id',]
+
+
+    

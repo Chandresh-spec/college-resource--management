@@ -3,13 +3,20 @@ from django.contrib.auth.models import AbstractUser
 from django.utils import timezone
 # Create your models here.
 
-
 class User(AbstractUser):
     ROLE_CHOICES=(
         ('STUDENT','student'),
         ('TEACHER','teacher'),
         ('ADMIN','admin')
     )
+    role=models.CharField(max_length=10,choices=ROLE_CHOICES)
+    
+
+    def __str__(self):
+        return self.username
+
+class StudentProfile(models.Model):
+    
     CLS_CHOICES=(
         ('BCA','bca'),
         ('BCOM','bcom'),
@@ -27,23 +34,28 @@ class User(AbstractUser):
         ('C','C'),
         ('D','D')
     )
-    role=models.CharField(choices=ROLE_CHOICES,max_length=10,default='bca')
+    user_id=models.OneToOneField(User,on_delete=models.CASCADE)
     mobile_number=models.CharField(max_length=12)
     reg_no=models.CharField(max_length=20)
     cls=models.CharField(max_length=10,choices=CLS_CHOICES)
     year=models.CharField(max_length=7,choices=YEAR_CHOICES)
     section=models.CharField(max_length=2,choices=SECTION_CHOICES)
     created_at=models.DateTimeField(default=timezone.now)
-    is_registered=models.BooleanField(default=False)
+
+
 
     def __str__(self):
-        return self.username
+        return self.user_id.username
 
 
-
-
-class Profile(models.Model):
+class TeacherProfile(models.Model):
     user=models.OneToOneField(User,on_delete=models.CASCADE)
-    bio=models.CharField(max_length=150,null=True,blank=True)
-    photo=models.ImageField(upload_to='profilepic',null=True,blank=True)
+    employe_id=models.CharField(max_length=10)
+    created_at=models.DateTimeField(default=timezone.now)
+
+
+
+    def __str__(self):
+        return self.user.username
+    
     

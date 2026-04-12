@@ -4,11 +4,12 @@ from rest_framework import viewsets
 from rest_framework.response import Response
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
-from .serializers import RegisterSerializers,TokenObtain_PairSerializer,ProfileSerializer
+from .serializers import RegisterSerializers,TokenObtain_PairSerializer,StudentProfileSerializer,TeacherProfileSerializers
 from rest_framework.views import APIView
 from rest_framework import status
-from .models import Profile
+from .models import StudentProfile,TeacherProfile
 from rest_framework.permissions import AllowAny,IsAuthenticated
+from .permissions import IsTeacher,IsStudent
 # Create your views here.
 
 User=get_user_model()
@@ -18,7 +19,7 @@ class Register_View(APIView):
     def post(self,request):
 
         serializer=RegisterSerializers(data=request.data)
-        print("hello")
+        
         if not serializer.is_valid():
             return Response(
                 {
@@ -46,35 +47,58 @@ class Token_Obtain_PairView(TokenObtainPairView):
 
 
 
-class RegisterView(viewsets.ModelViewSet):
-        permission_classes=[IsAuthenticated]
+class ProfileViews(viewsets.ModelViewSet):
+    
+    permission_classes=[IsAuthenticated]
+
+    def get_queryset(self):
+        user=self.request.user
+        print(user)
+        if user.role=='STUDENT':
+           return StudentProfile.objects.filter(user=user)
+        elif user.role=='TEACHER':
+            return TeacherProfile.objects.filter(user=user)
         
-        serializer_class=ProfileSerializer
-
-
-        def get_queryset(self):
-            return Profile.objects.filter(user=self.request.user)
+    def get_serializer(self, *args, **kwargs):
+        user=self.request.user
+        if user.role=='STUDENT':
+            return StudentProfileSerializer
         
+        elif user.role=='TEACHER':
+            return TeacherProfileSerializers
+    
 
-        def list(self, request, *args, **kwargs):
-             
-            user_id=request.user.id
+    def get_permissions(self):
+        user=self.request.user
 
-            data=cache.get(user_id)
+        if user.role=='STUDENT':
+            return [IsAuthenticated(),IsStudent()]
+        
+        elif user.role=='TEACHER':
+            return [IsAuthenticated(),IsTeacher()]
+        
+        return [IsAuthenticated()]
+    
 
-            if data:
-                  return Response({
-                       "data":data
-                  })
-            
-            data=Profile.objects.get(user=user_id)
-            serializer=self.get_serializer(data).data
+    def get_object(self):
+        queryset=self.get_queryset()
+        return queryset.first()
+    
 
-            cache.set(user_id,serializer,timeout=5000)
+    def perform_create(self, serializer):
+        serializer.save(user=self.request.user)
 
-            return Response({
-                 "data":serializer
-            })
+
+
+
+
+
+
+    
+
+
+
+
 
              
 
