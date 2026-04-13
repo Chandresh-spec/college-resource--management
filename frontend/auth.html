@@ -1,381 +1,482 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Canara College — Student Portal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    :root {
-      --emerald:      #0D3D2E;
-      --emerald-mid:  #155740;
-      --emerald-lt:   #1E7A57;
-      --ivory:        #F5F0E8;
-      --ivory-dark:   #EDE6D6;
-      --gold:         #B8956A;
-      --gold-bright:  #D4A96A;
-      --gold-light:   #EDD5A3;
-      --charcoal:     #1C1C1C;
-      --text-muted:   #6B6252;
-      --border-s:     rgba(184,149,106,0.18);
-      --border-g:     rgba(184,149,106,0.45);
-      --red:          #c0392b;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduPortal — Auth</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0c;
+    --cream: #f7f3ed;
+    --warm: #e8e0d5;
+    --accent: #c84b2f;
+    --accent2: #2f6cc8;
+    --gold: #c9a84c;
+    --muted: #7a7068;
+    --border: #d6cec4;
+    --white: #ffffff;
+    --shadow: 0 8px 40px rgba(15,14,12,0.12);
+    --shadow-sm: 0 2px 12px rgba(15,14,12,0.08);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+  }
+
+  /* Decorative background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 10% 20%, rgba(200,75,47,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 90% 80%, rgba(47,108,200,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(201,168,76,0.04) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page-wrap {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 2rem;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  /* LEFT PANEL */
+  .left-panel {
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .brand-icon {
+    width: 40px; height: 40px;
+    background: var(--ink);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+
+  .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+  }
+
+  .hero-text h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-text p {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 380px;
+  }
+
+  .features {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.875rem 1rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .feature-item:hover { transform: translateX(4px); box-shadow: var(--shadow-sm); }
+
+  .feature-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .feature-dot.red { background: var(--accent); }
+  .feature-dot.blue { background: var(--accent2); }
+  .feature-dot.gold { background: var(--gold); }
+
+  .feature-item span {
+    font-size: 0.875rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* RIGHT PANEL — CARD */
+  .auth-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    animation: fadeUp 0.7s 0.15s ease both;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--warm);
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 2rem;
+  }
+
+  .tab-btn {
+    padding: 0.625rem 1rem;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .tab-btn.active {
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: 0 1px 6px rgba(15,14,12,0.1);
+  }
+
+  /* Forms */
+  .form-panel { display: none; }
+  .form-panel.active { display: flex; flex-direction: column; gap: 1.25rem; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .field label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .field input, .field select {
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.925rem;
+    color: var(--ink);
+    background: var(--cream);
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    outline: none;
+    appearance: none;
+  }
+  .field input:focus, .field select:focus {
+    border-color: var(--accent);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(200,75,47,0.08);
+  }
+  .field input::placeholder { color: #b0a89e; }
+
+  .field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a7068' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+    cursor: pointer;
+  }
+
+  .role-pills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .role-pill input[type="radio"] { display: none; }
+  .role-pill label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.75rem 0.5rem;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    background: var(--cream);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .role-pill label .emoji { font-size: 1.2rem; }
+  .role-pill input[type="radio"]:checked + label {
+    border-color: var(--accent);
+    background: #fff5f3;
+    color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(200,75,47,0.08);
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--border);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .btn-primary {
+    padding: 0.875rem 1.5rem;
+    background: var(--ink);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .btn-primary:hover {
+    background: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(200,75,47,0.25);
+  }
+  .btn-primary:active { transform: translateY(0); }
+
+  .form-footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .form-footer a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .form-footer a:hover { text-decoration: underline; }
+
+  .forgot-link {
+    text-align: right;
+    font-size: 0.8rem;
+    margin-top: -0.5rem;
+  }
+  .forgot-link a {
+    color: var(--accent2);
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .page-wrap {
+      grid-template-columns: 1fr;
+      padding: 1.5rem 1rem;
+      gap: 1.5rem;
+      align-items: flex-start;
+      min-height: auto;
     }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Outfit', sans-serif; background: var(--emerald); color: var(--charcoal); overflow-x: hidden; min-height: 100vh; }
+    .left-panel { padding: 1rem 0; gap: 1.5rem; }
+    .features { display: none; }
+    .hero-text h1 { font-size: 2rem; }
+  }
 
-    /* BG GEO */
-    .bg-geo { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-    .bg-geo svg { width: 100%; height: 100%; }
-    .bg-watermark { position: fixed; font-family: 'Cormorant Garamond', serif; font-size: clamp(120px,18vw,240px); font-weight: 700; font-style: italic; color: rgba(184,149,106,0.04); right: -2vw; bottom: -4vw; line-height: 1; pointer-events: none; user-select: none; white-space: nowrap; z-index: 0; }
-
-    /* NAV */
-    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 6vw; background: rgba(13,61,46,0.97); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(184,149,106,0.15); }
-    .nav-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
-    .nav-seal { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 700; color: var(--gold); }
-    .nav-wordmark .nm { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 700; color: var(--ivory); display: block; }
-    .nav-wordmark .tg { font-size: 9px; letter-spacing: 3.5px; color: var(--gold); text-transform: uppercase; display: block; }
-    .nav-back { font-size: 12px; color: rgba(245,240,232,0.5); text-decoration: none; letter-spacing: 1px; transition: color 0.2s; }
-    .nav-back:hover { color: var(--gold-light); }
-
-    /* PAGE LAYOUT */
-    .page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 100px 6vw 60px; position: relative; z-index: 1; }
-    .auth-container { width: 100%; max-width: 980px; display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid rgba(184,149,106,0.22); background: rgba(245,240,232,0.02); backdrop-filter: blur(8px); animation: riseUp 0.7s cubic-bezier(0.16,1,0.3,1) both; }
-
-    /* LEFT PANEL */
-    .left-panel { padding: 60px 48px; border-right: 1px solid rgba(184,149,106,0.18); display: flex; flex-direction: column; justify-content: space-between; background: rgba(13,61,46,0.4); }
-    .lp-top { }
-    .lp-badge { font-size: 9px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; font-weight: 600; margin-bottom: 24px; }
-    .lp-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px,4vw,52px); font-weight: 600; line-height: 1.05; color: var(--ivory); margin-bottom: 16px; }
-    .lp-title em { font-style: italic; color: var(--gold-bright); display: block; }
-    .lp-sub { font-size: 13px; line-height: 1.8; font-weight: 300; color: rgba(245,240,232,0.4); margin-bottom: 40px; }
-    .lp-feats { display: flex; flex-direction: column; gap: 14px; }
-    .lp-feat { display: flex; align-items: flex-start; gap: 12px; }
-    .lp-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; margin-top: 7px; }
-    .lp-feat p { font-size: 13px; color: rgba(245,240,232,0.45); line-height: 1.55; }
-    .lp-feat p strong { color: rgba(245,240,232,0.75); font-weight: 500; }
-    .lp-mono { font-family: 'Cormorant Garamond', serif; font-size: 80px; font-weight: 700; font-style: italic; color: rgba(184,149,106,0.12); line-height: 1; margin-top: 32px; }
-
-    /* RIGHT PANEL */
-    .right-panel { padding: 52px 44px; background: var(--ivory); }
-
-    /* TABS */
-    .tab-bar { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border-s); margin-bottom: 40px; }
-    .tab-btn { padding: 14px; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; background: transparent; border: none; cursor: pointer; color: var(--text-muted); transition: background 0.25s, color 0.25s; font-family: 'Outfit', sans-serif; position: relative; }
-    .tab-btn.active { background: var(--emerald); color: var(--gold-light); }
-    .tab-btn:not(.active):hover { background: var(--ivory-dark); }
-
-    /* FORM */
-    .form-panel { display: none; }
-    .form-panel.active { display: block; animation: riseUp 0.35s cubic-bezier(0.16,1,0.3,1) both; }
-    .form-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--emerald); margin-bottom: 4px; }
-    .form-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 28px; }
-    .field { margin-bottom: 16px; }
-    .field label { display: block; font-size: 10px; letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-bottom: 7px; }
-    .field input, .field select { width: 100%; padding: 11px 14px; border: 1px solid var(--border-s); background: #fff; font-family: 'Outfit', sans-serif; font-size: 13px; color: var(--charcoal); border-radius: 2px; transition: border-color 0.2s, box-shadow 0.2s; outline: none; }
-    .field input:focus, .field select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184,149,106,0.1); }
-    .field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B6252' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
-    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .btn-submit { width: 100%; padding: 14px; background: var(--emerald); color: var(--gold-light); font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; border: none; border-radius: 2px; cursor: pointer; margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; transition: background 0.25s, transform 0.2s; }
-    .btn-submit:hover { background: var(--emerald-mid); transform: translateY(-1px); }
-    .btn-submit:active { transform: translateY(0); }
-    .btn-submit.loading { opacity: 0.7; pointer-events: none; }
-    .spin-ring { width: 14px; height: 14px; border: 2px solid rgba(245,240,232,0.2); border-top-color: var(--gold-light); border-radius: 50%; animation: spin 0.7s linear infinite; display: none; }
-    .btn-submit.loading .spin-ring { display: block; }
-    .btn-submit.loading .btxt { display: none; }
-
-    /* ERROR/SUCCESS */
-    .msg-box { padding: 12px 16px; border-radius: 2px; font-size: 12px; margin-bottom: 16px; display: none; line-height: 1.5; }
-    .msg-box.error { background: rgba(192,57,43,0.08); border: 1px solid rgba(192,57,43,0.25); color: var(--red); display: block; }
-    .msg-box.success { background: rgba(13,61,46,0.07); border: 1px solid rgba(13,61,46,0.2); color: var(--emerald); display: block; }
-
-    /* TOAST */
-    #toast { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(90px); background: var(--emerald); border: 1px solid var(--gold); color: var(--ivory); font-size: 13px; padding: 13px 28px; border-radius: 2px; z-index: 999; transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1); white-space: nowrap; }
-    #toast.show { transform: translateX(-50%) translateY(0); }
-
-    /* FOOTER */
-    .auth-footer { text-align: center; margin-top: 20px; font-size: 11px; color: var(--text-muted); }
-
-    @keyframes riseUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    @media (max-width: 768px) {
-      .auth-container { grid-template-columns: 1fr; }
-      .left-panel { display: none; }
-      .right-panel { padding: 36px 28px; }
-    }
-  </style>
+  @media (max-width: 500px) {
+    .form-row { grid-template-columns: 1fr; }
+    .auth-card { padding: 1.75rem 1.25rem; }
+  }
+</style>
 </head>
 <body>
+<div class="page-wrap">
 
-<div class="bg-watermark">Portal</div>
-<div class="bg-geo">
-  <svg viewBox="0 0 1400 900" preserveAspectRatio="none" fill="none">
-    <line x1="0" y1="750" x2="600" y2="80" stroke="rgba(184,149,106,0.055)" stroke-width="1"/>
-    <line x1="180" y1="900" x2="780" y2="0" stroke="rgba(184,149,106,0.035)" stroke-width="1"/>
-    <circle cx="1150" cy="420" r="320" stroke="rgba(184,149,106,0.04)" stroke-width="1"/>
-    <circle cx="1150" cy="420" r="200" stroke="rgba(184,149,106,0.03)" stroke-width="1"/>
-    <circle cx="1150" cy="420" r="80" stroke="rgba(184,149,106,0.035)" stroke-width="1"/>
-  </svg>
-</div>
-
-<nav>
-  <a class="nav-brand" href="./home_page.html">
-    <div class="nav-seal">CC</div>
-    <div class="nav-wordmark">
-      <span class="nm">Canara College</span>
-      <span class="tg">Mangalore · Est. 1891</span>
-    </div>
-  </a>
-  <a href="./home_page.html" class="nav-back">← Back to Home</a>
-</nav>
-
-<div class="page">
-  <div class="auth-container">
-    <!-- LEFT PANEL -->
-    <div class="left-panel">
-      <div class="lp-top">
-        <div class="lp-badge">Student Portal · 2026</div>
-        <div class="lp-title">Your Academic<em>Life, Unified.</em></div>
-        <p class="lp-sub">Sign in to access your personalised academic dashboard — results, attendance, fees, and more.</p>
-        <div class="lp-feats">
-          <div class="lp-feat"><div class="lp-dot"></div><p><strong>Results &amp; Transcripts</strong> — View and download marksheets</p></div>
-          <div class="lp-feat"><div class="lp-dot"></div><p><strong>Attendance Tracker</strong> — Subject-wise real-time monitoring</p></div>
-          <div class="lp-feat"><div class="lp-dot"></div><p><strong>Notices &amp; Circulars</strong> — Never miss an announcement</p></div>
-          <div class="lp-feat"><div class="lp-dot"></div><p><strong>Fee &amp; Receipts</strong> — Payment history and dues</p></div>
-        </div>
-      </div>
-      <div class="lp-mono">CC</div>
+  <!-- LEFT -->
+  <div class="left-panel">
+    <div class="brand">
+      <div class="brand-icon">🎓</div>
+      <span class="brand-name">EduPortal</span>
     </div>
 
-    <!-- RIGHT PANEL -->
-    <div class="right-panel">
-      <div class="tab-bar">
-        <button class="tab-btn active" onclick="switchTab('login')">Sign In</button>
-        <button class="tab-btn" onclick="switchTab('register')">Register</button>
-      </div>
+    <div class="hero-text">
+      <h1>Learn, Teach,<br><em>Grow Together.</em></h1>
+      <p>A unified platform for students and teachers — manage profiles, track progress, and connect seamlessly.</p>
+    </div>
 
-      <!-- LOGIN FORM -->
-      <div class="form-panel active" id="tab-login">
-        <div class="form-title">Welcome back</div>
-        <div class="form-sub">Enter your student credentials to continue.</div>
-        <div class="msg-box" id="login-msg"></div>
-        <div class="field"><label>Username</label><input type="text" id="l-username" placeholder="mogerchandresh" autocomplete="username"/></div>
-        <div class="field"><label>Password</label><input type="password" id="l-password" placeholder="••••••••" autocomplete="current-password"/></div>
-        <button class="btn-submit" id="login-btn" onclick="doLogin(this)">
-          <span class="spin-ring"></span><span class="btxt">Sign In →</span>
-        </button>
-        <div class="auth-footer">Don't have an account? <a href="#" onclick="switchTab('register'); return false;" style="color:var(--gold);font-weight:600;">Register</a></div>
+    <div class="features">
+      <div class="feature-item">
+        <div class="feature-dot red"></div>
+        <span>Role-based access for Students, Teachers & Admins</span>
       </div>
-
-      <!-- REGISTER FORM -->
-      <div class="form-panel" id="tab-register">
-        <div class="form-title">Create Account</div>
-        <div class="form-sub">Register with your college details to get started.</div>
-        <div class="msg-box" id="reg-msg"></div>
-        <div class="field"><label>Username</label><input type="text" id="r-username" placeholder="mogerchandresh"/></div>
-        <div class="field-row">
-          <div class="field"><label>Password</label><input type="password" id="r-password" placeholder="Moger@123"/></div>
-          <div class="field"><label>Confirm Password</label><input type="password" id="r-password2" placeholder="Moger@123"/></div>
-        </div>
-        <div class="field-row">
-          <div class="field"><label>Mobile Number</label><input type="tel" id="r-mobile" placeholder="6363708550"/></div>
-          <div class="field"><label>Email</label><input type="email" id="r-email" placeholder="you@gmail.com"/></div>
-        </div>
-        <div class="field-row">
-          <div class="field"><label>Class</label>
-            <select id="r-cls">
-              <option value="">Select Class</option>
-              <option value="BCA">BCA</option>
-              <option value="BSC">BSC</option>
-              <option value="BCOM">BCOM</option>
-              <option value="BA">BA</option>
-              <option value="BBA">BBA</option>
-            </select>
-          </div>
-          <div class="field"><label>Year</label>
-            <select id="r-year">
-              <option value="">Select Year</option>
-              <option value="F_YEAR">First Year</option>
-              <option value="S_YEAR">Second Year</option>
-              <option value="T_YEAR">Third Year</option>
-            </select>
-          </div>
-        </div>
-        <div class="field-row">
-          <div class="field"><label>Section</label>
-            <select id="r-section">
-              <option value="">Section</option>
-              <option value="A">A</option>
-              <option value="B">B</option>
-              <option value="C">C</option>
-            </select>
-          </div>
-          <div class="field"><label>Registration No.</label><input type="text" id="r-regno" placeholder="UUCMS0178"/></div>
-        </div>
-        <button class="btn-submit" id="reg-btn" onclick="doRegister(this)">
-          <span class="spin-ring"></span><span class="btxt">Create Account →</span>
-        </button>
-        <div class="auth-footer">Already have an account? <a href="#" onclick="switchTab('login'); return false;" style="color:var(--gold);font-weight:600;">Sign In</a></div>
+      <div class="feature-item">
+        <div class="feature-dot blue"></div>
+        <span>Secure JWT authentication with token refresh</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot gold"></div>
+        <span>Manage class, year, section and registration details</span>
       </div>
     </div>
   </div>
+
+  <!-- RIGHT — CARD -->
+  <div class="auth-card">
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('login', this)">Sign In</button>
+      <button class="tab-btn" onclick="switchTab('register', this)">Register</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div class="form-panel active" id="login">
+      <div class="field">
+        <label>Username</label>
+        <input type="text" placeholder="your_username">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" placeholder="••••••••">
+      </div>
+      <div class="forgot-link"><a>Forgot password?</a></div>
+      <button class="btn-primary">Sign In →</button>
+      <div class="form-footer">
+        Don't have an account? <a onclick="switchTabByName('register')">Register here</a>
+      </div>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div class="form-panel" id="register">
+      <div class="field">
+        <label>Role</label>
+        <div class="role-pills">
+          <div class="role-pill">
+            <input type="radio" name="role" id="r-student" value="STUDENT" checked>
+            <label for="r-student"><span class="emoji">📚</span>Student</label>
+          </div>
+          <div class="role-pill">
+            <input type="radio" name="role" id="r-teacher" value="TEACHER">
+            <label for="r-teacher"><span class="emoji">🧑‍🏫</span>Teacher</label>
+          </div>
+          <div class="role-pill">
+            <input type="radio" name="role" id="r-admin" value="ADMIN">
+            <label for="r-admin"><span class="emoji">🛡️</span>Admin</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>Username</label>
+          <input type="text" placeholder="john_doe">
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" placeholder="john@gmail.com">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>Password</label>
+          <input type="password" placeholder="Min 8 chars">
+        </div>
+        <div class="field">
+          <label>Confirm Password</label>
+          <input type="password" placeholder="Repeat password">
+        </div>
+      </div>
+
+      <button class="btn-primary">Create Account →</button>
+
+      <div class="form-footer">
+        Already have an account? <a onclick="switchTabByName('login')">Sign in</a>
+      </div>
+    </div>
+
+  </div>
 </div>
 
-<div id="toast"></div>
-
 <script>
-  const API = 'http://127.0.0.1:8000/api';
-
-  // ── Token Store ──
-  const TokenStore = {
-    set(access, user) {
-      sessionStorage.setItem('cc_access', access);
-      sessionStorage.setItem('cc_user', JSON.stringify(user));
-    },
-    get()   { return sessionStorage.getItem('cc_access'); },
-    clear() { sessionStorage.removeItem('cc_access'); sessionStorage.removeItem('cc_user'); }
-  };
-
-  // Redirect if already logged in
-  if (TokenStore.get()) window.location.replace('./profile.html');
-
-  function switchTab(tab) {
-    document.querySelectorAll('.tab-btn').forEach((b, i) => {
-      b.classList.toggle('active', (i === 0 && tab === 'login') || (i === 1 && tab === 'register'));
-    });
-    document.getElementById('tab-login').classList.toggle('active', tab === 'login');
-    document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(id).classList.add('active');
   }
 
-  function showMsg(id, text, type) {
-    const el = document.getElementById(id);
-    el.textContent = text;
-    el.className = 'msg-box ' + type;
+  function switchTabByName(id) {
+    const idx = id === 'login' ? 0 : 1;
+    const btn = document.querySelectorAll('.tab-btn')[idx];
+    switchTab(id, btn);
   }
-
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2800);
-  }
-
-  // ── LOGIN ──
-  async function doLogin(btn) {
-    const username = document.getElementById('l-username').value.trim();
-    const password = document.getElementById('l-password').value;
-    if (!username || !password) { showMsg('login-msg', 'Please enter username and password.', 'error'); return; }
-
-    btn.classList.add('loading');
-    document.getElementById('login-msg').className = 'msg-box';
-
-    try {
-      const res = await fetch(`${API}/accounts/login/`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password }),
-        
-      });
-      const data = await res.json();
-
-      if (res.ok && data.access) {
-        TokenStore.set(data.access, { username: data.username, user_id: data.user_id });
-        showToast('Welcome back, ' + data.username + '!');
-        setTimeout(() => window.location.replace('./profile.html'), 20);
-      } else {
-        const errMsg = data.detail || data.non_field_errors?.[0] || 'Invalid credentials. Please try again.';
-        showMsg('login-msg', errMsg, 'error');
-        btn.classList.remove('loading');
-      }
-    } catch (e) {
-      showMsg('login-msg', 'Unable to connect. Is the server running?', 'error');
-      btn.classList.remove('loading');
-    }
-  }
-
-  // ── REGISTER ──
-  async function doRegister(btn) {
-    // Read password fields separately for validation — NOT sent to backend
-    const password  = document.getElementById('r-password').value;
-    const password2 = document.getElementById('r-password2').value;
-
-    // Client-side validations first
-    if (!password || !password2) {
-      showMsg('reg-msg', 'Please fill in all fields.', 'error');
-      return;
-    }
-    if (password !== password2) {
-      showMsg('reg-msg', 'Passwords do not match.', 'error');
-      return;
-    }
-
-    // Build payload WITHOUT password2 — backend doesn't expect it
-    const payload = {
-      username:      document.getElementById('r-username').value.trim(),
-      password:      password,
-      mobile_number: document.getElementById('r-mobile').value.trim(),
-      email:         document.getElementById('r-email').value.trim(),
-      cls:           document.getElementById('r-cls').value,
-      year:          document.getElementById('r-year').value,
-      section:       document.getElementById('r-section').value,
-      reg_no:        document.getElementById('r-regno').value.trim(),
-    };
-
-    // Validate all payload fields are filled
-    for (const [k, v] of Object.entries(payload)) {
-      if (!v) {
-        showMsg('reg-msg', 'Please fill in all fields.', 'error');
-        return;
-      }
-    }
-
-    btn.classList.add('loading');
-    document.getElementById('reg-msg').className = 'msg-box';
-
-    try {
-      const res = await fetch(`${API}/accounts/register/`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-
-      if (res.ok && data.status) {
-        showMsg('reg-msg', '✓ ' + (data.message || 'Account created! Please sign in.'), 'success');
-        btn.classList.remove('loading');
-        setTimeout(() => switchTab('login'), 1400);
-      } else {
-        // Flatten DRF field errors into a readable message
-        let errMsg = 'Registration failed. Please check your details.';
-        if (typeof data === 'object') {
-          const msgs = [];
-          for (const [field, errs] of Object.entries(data)) {
-            const label = field !== 'detail' ? field + ': ' : '';
-            const text  = Array.isArray(errs) ? errs.join(', ') : String(errs);
-            msgs.push(label + text);
-          }
-          if (msgs.length) errMsg = msgs.join(' | ');
-        }
-        showMsg('reg-msg', errMsg, 'error');
-        btn.classList.remove('loading');
-      }
-    } catch (e) {
-      showMsg('reg-msg', 'Unable to connect. Is the server running?', 'error');
-      btn.classList.remove('loading');
-    }
-  }
-
-  // Enter key support
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Enter') {
-      const loginActive = document.getElementById('tab-login').classList.contains('active');
-      if (loginActive) doLogin(document.getElementById('login-btn'));
-      else doRegister(document.getElementById('reg-btn'));
-    }
-  });
 </script>
 </body>
 </html>
