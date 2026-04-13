@@ -44,7 +44,7 @@ class RegisterSerializers(serializers.ModelSerializer):
 
     def validate_email(self,value):
         if not value.endswith('@gmail.com'):
-            raise serializers.ValidationError("email must end with @gamil.com")
+            raise serializers.ValidationError("email must end with @gmail.com")
         
 
 
@@ -99,7 +99,7 @@ class UserSerializers(serializers.ModelSerializer):
 
 
 class StudentProfileSerializer(serializers.ModelSerializer):
-    user=UserSerializers()
+    user=UserSerializers(read_only=True)
     class Meta:
         model=StudentProfile
         fields=['user','mobile_number','reg_no','cls','year','section']
@@ -109,17 +109,22 @@ class StudentProfileSerializer(serializers.ModelSerializer):
         if len(value)<9:
             raise  serializers.ValidationError("invalid mobile_number")
         
-
         return value
     
 
 
-    def validate_regno(self,value):
+    def validate_reg_no(self,value):
         if not value.startswith('UUCMS'):
             raise serializers.ValidationError("REG No must startwith uucms")
         
 
         return value
+    
+
+    def create(self, validated_data):
+        profile,created=StudentProfile.objects.get_or_create(**validated_data)
+        profile.save()
+    
 
 
 

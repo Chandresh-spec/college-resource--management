@@ -48,18 +48,19 @@ class Token_Obtain_PairView(TokenObtainPairView):
 
 
 class ProfileViews(viewsets.ModelViewSet):
+    http_method_names=['get','put','patch']
     
     permission_classes=[IsAuthenticated]
 
     def get_queryset(self):
+       
         user=self.request.user
-        print(user)
         if user.role=='STUDENT':
            return StudentProfile.objects.filter(user=user)
         elif user.role=='TEACHER':
             return TeacherProfile.objects.filter(user=user)
         
-    def get_serializer(self, *args, **kwargs):
+    def get_serializer_class(self, *args, **kwargs):
         user=self.request.user
         if user.role=='STUDENT':
             return StudentProfileSerializer
@@ -76,7 +77,6 @@ class ProfileViews(viewsets.ModelViewSet):
         
         elif user.role=='TEACHER':
             return [IsAuthenticated(),IsTeacher()]
-        
         return [IsAuthenticated()]
     
 
@@ -87,6 +87,7 @@ class ProfileViews(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
+        
 
 
 

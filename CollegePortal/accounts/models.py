@@ -9,7 +9,7 @@ class User(AbstractUser):
         ('TEACHER','teacher'),
         ('ADMIN','admin')
     )
-    role=models.CharField(max_length=10,choices=ROLE_CHOICES)
+    role=models.CharField(max_length=10,choices=ROLE_CHOICES,default='STUDENT')
     
 
     def __str__(self):
@@ -34,7 +34,7 @@ class StudentProfile(models.Model):
         ('C','C'),
         ('D','D')
     )
-    user_id=models.OneToOneField(User,on_delete=models.CASCADE)
+    user=models.OneToOneField(User,on_delete=models.CASCADE)
     mobile_number=models.CharField(max_length=12)
     reg_no=models.CharField(max_length=20)
     cls=models.CharField(max_length=10,choices=CLS_CHOICES)
@@ -45,7 +45,7 @@ class StudentProfile(models.Model):
 
 
     def __str__(self):
-        return self.user_id.username
+        return self.user.username
 
 
 class TeacherProfile(models.Model):

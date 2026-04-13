@@ -9,12 +9,12 @@ from .models import TeacherProfile,StudentProfile
 def create_profile(sender,instance,created,**kwargs):
     if created:
         role=instance.role
-        print(role)
 
         if  role=='STUDENT':
             StudentProfile.objects.create(user=instance)
         
         elif role=='TEACHER':
             TeacherProfile.objects.create(user=instance)
-      
-        
+
+    
+
